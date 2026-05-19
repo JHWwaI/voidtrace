@@ -1,0 +1,337 @@
+{
+  "summary": {
+    "total_resources": 266,
+    "failed_controls": 31,
+    "compliance_score": "77.23%",
+    "critical_issues": []
+  },
+  "by_framework": [
+    {
+      "name": "ClusterScan",
+      "score": 83.67,
+      "failed_controls": 23,
+      "recommendations": [
+        {
+          "control_id": "C-0066",
+          "severity": "High",
+          "description": "Secret/etcd 암호화 비활성화",
+          "recommendation": "API 서버 시작 옵션에 `--encryption-provider-config` 플래그를 사용하여 etcd에 저장되는 Secret 데이터의 미사용 시 암호화(Encryption at Rest)를 활성화하십시오."
+        },
+        {
+          "control_id": "C-0067",
+          "severity": "High",
+          "description": "감사 로그(Audit logs) 비활성화",
+          "recommendation": "API 서버 시작 옵션에 `--audit-log-path` 등 감사 관련 플래그를 설정하여 클러스터 활동을 기록하고 모니터링할 수 있도록 하십시오."
+        },
+        {
+          "control_id": "C-0013",
+          "severity": "High",
+          "description": "Root 계정으로 실행되는 컨테이너",
+          "recommendation": "컨테이너의 `securityContext`에 `runAsNonRoot: true`와 `runAsUser`를 1000 이상의 값으로 설정하여 최소 권한 원칙을 준수하십시오."
+        },
+        {
+          "control_id": "C-0012",
+          "severity": "High",
+          "description": "설정 파일에 애플리케이션 자격증명 포함",
+          "recommendation": "환경 변수나 설정 파일에 민감한 자격증명을 하드코딩하는 대신 Kubernetes Secret을 사용하고, 이를 볼륨 마운트나 환경 변수로 참조하십시오."
+        },
+        {
+          "control_id": "C-0260",
+          "severity": "High",
+          "description": "네트워크 정책(Network Policy) 미적용",
+          "recommendation": "워크로드에 레이블을 지정하고, 해당 레이블을 선택하는 NetworkPolicy를 생성하여 파드 간의 불필요한 Ingress/Egress 트래픽을 제한하십시오."
+        },
+        {
+          "control_id": "C-0041",
+          "severity": "High",
+          "description": "컨테이너의 HostNetwork 접근",
+          "recommendation": "`spec.hostNetwork`를 `true`로 설정하는 것을 피하십시오. 이는 컨테이너가 노드의 네트워크 네임스페이스를 공유하게 하여 보안 위험을 증가시킵니다."
+        },
+        {
+          "control_id": "C-0256",
+          "severity": "High",
+          "description": "외부로 노출된 서비스",
+          "recommendation": "`Service` 타입을 `NodePort`나 `LoadBalancer`로 설정할 경우 의도치 않은 외부 노출이 발생할 수 있습니다. 내부 통신용이라면 `ClusterIP` 타입 사용을 권장합니다."
+        },
+        {
+          "control_id": "C-0057",
+          "severity": "High",
+          "description": "권한 있는(Privileged) 컨테이너 실행",
+          "recommendation": "`securityContext.privileged: true` 설정은 컨테이너가 호스트의 모든 장치에 접근하고 커널 기능을 무시하도록 허용하므로 반드시 비활성화해야 합니다."
+        },
+        {
+          "control_id": "C-0007",
+          "severity": "High",
+          "description": "삭제(delete) 권한을 가진 역할(Role)",
+          "recommendation": "`delete` 권한은 매우 민감하므로, 이 권한을 가진 Role/ClusterRole이 꼭 필요한지 검토하고 최소한의 주체에게만 부여하십시오."
+        },
+        {
+          "control_id": "C-0037",
+          "severity": "High",
+          "description": "CoreDNS 포이즈닝 가능성",
+          "recommendation": "CoreDNS ConfigMap을 수정할 수 있는 권한을 가진 Role/ClusterRole을 제한하여 DNS 스푸핑 및 포이즈닝 공격을 방지하십시오."
+        },
+        {
+          "control_id": "C-0187",
+          "severity": "High",
+          "description": "Role/ClusterRole 내 와일드카드 사용",
+          "recommendation": "Role 및 ClusterRole 정의 시 `resources` 또는 `verbs`에 와일드카드(`*`) 사용을 최소화하고, 필요한 리소스와 행위만 명시적으로 지정하십시오."
+        },
+        {
+          "control_id": "C-0188",
+          "severity": "High",
+          "description": "파드(Pod) 생성 권한 최소화",
+          "recommendation": "파드를 생성할 수 있는 권한(`pods/create`)은 다른 워크로드를 생성하는 권한과 동일한 수준의 위험을 가지므로, 꼭 필요한 주체에게만 부여하십시오."
+        },
+        {
+          "control_id": "C-0002",
+          "severity": "Medium",
+          "description": "컨테이너 내 명령어 실행 허용",
+          "recommendation": "`pods/exec` 권한은 디버깅 목적 외에는 부여하지 않는 것이 좋습니다. 이 권한은 컨테이너 내부 셸 접근을 허용하여 공격 표면을 넓힙니다."
+        },
+        {
+          "control_id": "C-0015",
+          "severity": "Medium",
+          "description": "쿠버네티스 시크릿(Secret) 목록 조회 권한",
+          "recommendation": "Secret에 대한 `list` 또는 `get` 권한을 가진 주체를 최소화하여 민감 정보 노출 위험을 줄이십시오."
+        },
+        {
+          "control_id": "C-0035",
+          "severity": "Medium",
+          "description": "과도한 관리자 역할 부여",
+          "recommendation": "`cluster-admin`과 같은 관리자 Role/ClusterRole에 바인딩된 주체를 검토하고, 최소 권한 원칙에 따라 꼭 필요한 경우에만 사용하십시오."
+        },
+        {
+          "control_id": "C-0262",
+          "severity": "Medium",
+          "description": "익명(Anonymous) 접근 활성화",
+          "recommendation": "`system:unauthenticated` 그룹에 부여된 권한을 제거하여 인증되지 않은 사용자의 API 서버 접근을 차단하십시오."
+        },
+        {
+          "control_id": "C-0063",
+          "severity": "Medium",
+          "description": "포트 포워딩(Port-forwarding) 권한",
+          "recommendation": "`pods/portforward` 권한은 내부 서비스에 대한 접근 경로를 열어줄 수 있으므로, 개발 및 디버깅 용도로만 제한적으로 사용하십시오."
+        },
+        {
+          "control_id": "C-0031",
+          "severity": "Low",
+          "description": "쿠버네티스 이벤트(Event) 삭제 권한",
+          "recommendation": "이벤트 삭제 권한은 공격자가 자신의 흔적을 지우는 데 사용될 수 있으므로, 이 권한을 가진 주체를 최소화해야 합니다."
+        }
+      ]
+    },
+    {
+      "name": "MITRE",
+      "score": 76.44,
+      "failed_controls": 15,
+      "recommendations": [
+        {
+          "control_id": "C-0066",
+          "severity": "High",
+          "description": "Secret/etcd 암호화 비활성화",
+          "recommendation": "API 서버 시작 옵션에 `--encryption-provider-config` 플래그를 설정하여 etcd에 저장된 Secret이 암호화되도록 하십시오."
+        },
+        {
+          "control_id": "C-0067",
+          "severity": "High",
+          "description": "감사 로그(Audit logs) 비활성화",
+          "recommendation": "API 서버 시작 옵션에 `--audit-log-path` 등 감사 관련 플래그를 설정하여 클러스터 활동을 기록하고 모니터링할 수 있도록 하십시오."
+        },
+        {
+          "control_id": "C-0068",
+          "severity": "High",
+          "description": "PSP(PodSecurityPolicy) 비활성화",
+          "recommendation": "PSP는 Kubernetes v1.25부터 제거되었으나, 이전 버전을 사용 중이라면 Pod Security Admission Controller로 마이그레이션하거나 PSP를 활성화하십시오."
+        },
+        {
+          "control_id": "C-0045",
+          "severity": "High",
+          "description": "쓰기 가능한 HostPath 볼륨 마운트",
+          "recommendation": "`hostPath` 볼륨을 사용해야 한다면 `readOnly: true`로 설정하여 컨테이너가 호스트 파일 시스템을 수정하지 못하도록 방지하십시오."
+        },
+        {
+          "control_id": "C-0012",
+          "severity": "High",
+          "description": "설정 파일에 애플리케이션 자격증명 포함",
+          "recommendation": "환경 변수나 설정 파일에 민감한 자격증명을 하드코딩하는 대신 Kubernetes Secret을 사용하고, 이를 볼륨 마운트나 환경 변수로 참조하십시오."
+        },
+        {
+          "control_id": "C-0048",
+          "severity": "High",
+          "description": "HostPath 볼륨 마운트",
+          "recommendation": "`hostPath` 볼륨 사용은 컨테이너 탈출 경로가 될 수 있으므로 사용을 지양하고, 불가피할 경우 접근 경로와 권한을 엄격히 제한하십시오."
+        },
+        {
+          "control_id": "C-0057",
+          "severity": "High",
+          "description": "권한 있는(Privileged) 컨테이너 실행",
+          "recommendation": "`securityContext.privileged: true` 설정은 컨테이너가 호스트의 모든 장치에 접근하고 커널 기능을 무시하도록 허용하므로 반드시 비활성화해야 합니다."
+        },
+        {
+          "control_id": "C-0054",
+          "severity": "Medium",
+          "description": "클러스터 내부 네트워킹 제한 부족",
+          "recommendation": "네임스페이스별로 기본 Deny Network Policy를 적용하여, 명시적으로 허용된 트래픽 외에는 파드 간 통신을 차단하십시오."
+        },
+        {
+          "control_id": "C-0053",
+          "severity": "Medium",
+          "description": "컨테이너 서비스 계정 접근",
+          "recommendation": "특정 Role/ClusterRole이 ServiceAccount 리소스에 접근하여 토큰을 탈취할 수 있습니다. 해당 권한이 꼭 필요한지 검토하고 최소화하십시오."
+        },
+        {
+          "control_id": "C-0002",
+          "severity": "Medium",
+          "description": "컨테이너 내 명령어 실행 허용",
+          "recommendation": "`pods/exec` 권한은 디버깅 목적 외에는 부여하지 않는 것이 좋습니다. 이 권한은 컨테이너 내부 셸 접근을 허용하여 공격 표면을 넓힙니다."
+        },
+        {
+          "control_id": "C-0007",
+          "severity": "Medium",
+          "description": "삭제(delete) 권한을 가진 역할(Role)",
+          "recommendation": "`delete` 권한은 매우 민감하므로, 이 권한을 가진 Role/ClusterRole이 꼭 필요한지 검토하고 최소한의 주체에게만 부여하십시오."
+        },
+        {
+          "control_id": "C-0015",
+          "severity": "Medium",
+          "description": "쿠버네티스 시크릿(Secret) 목록 조회 권한",
+          "recommendation": "Secret에 대한 `list` 또는 `get` 권한을 가진 주체를 최소화하여 민감 정보 노출 위험을 줄이십시오."
+        },
+        {
+          "control_id": "C-0035",
+          "severity": "Medium",
+          "description": "과도한 관리자 역할 부여",
+          "recommendation": "`cluster-admin`과 같은 관리자 Role/ClusterRole에 바인딩된 주체를 검토하고, 최소 권한 원칙에 따라 꼭 필요한 경우에만 사용하십시오."
+        },
+        {
+          "control_id": "C-0037",
+          "severity": "Medium",
+          "description": "CoreDNS 포이즈닝 가능성",
+          "recommendation": "CoreDNS ConfigMap을 수정할 수 있는 권한을 가진 Role/ClusterRole을 제한하여 DNS 스푸핑 및 포이즈닝 공격을 방지하십시오."
+        },
+        {
+          "control_id": "C-0031",
+          "severity": "Low",
+          "description": "쿠버네티스 이벤트(Event) 삭제 권한",
+          "recommendation": "이벤트 삭제 권한은 공격자가 자신의 흔적을 지우는 데 사용될 수 있으므로, 이 권한을 가진 주체를 최소화해야 합니다."
+        }
+      ]
+    },
+    {
+      "name": "NSA",
+      "score": 61.44,
+      "failed_controls": 19,
+      "recommendations": [
+        {
+          "control_id": "C-0066",
+          "severity": "High",
+          "description": "Secret/etcd 암호화 비활성화",
+          "recommendation": "API 서버 시작 옵션에 `--encryption-provider-config` 플래그를 사용하여 etcd에 저장되는 Secret 데이터의 미사용 시 암호화(Encryption at Rest)를 활성화하십시오."
+        },
+        {
+          "control_id": "C-0067",
+          "severity": "High",
+          "description": "감사 로그(Audit logs) 비활성화",
+          "recommendation": "API 서버 시작 옵션에 `--audit-log-path` 등 감사 관련 플래그를 설정하여 클러스터 활동을 기록하고 모니터링할 수 있도록 하십시오."
+        },
+        {
+          "control_id": "C-0068",
+          "severity": "High",
+          "description": "PSP(PodSecurityPolicy) 비활성화",
+          "recommendation": "PSP는 Kubernetes v1.25부터 제거되었으나, 이전 버전을 사용 중이라면 Pod Security Admission Controller로 마이그레이션하거나 PSP를 활성화하십시오."
+        },
+        {
+          "control_id": "C-0013",
+          "severity": "High",
+          "description": "Root 계정으로 실행되는 컨테이너",
+          "recommendation": "컨테이너의 `securityContext`에 `runAsNonRoot: true`와 `runAsUser`를 1000 이상의 값으로 설정하여 최소 권한 원칙을 준수하십시오."
+        },
+        {
+          "control_id": "C-0016",
+          "severity": "High",
+          "description": "권한 상승(Privilege Escalation) 허용",
+          "recommendation": "컨테이너 `securityContext`에 `allowPrivilegeEscalation: false`를 명시적으로 설정하여 자식 프로세스가 부모보다 더 많은 권한을 획득하는 것을 방지하십시오."
+        },
+        {
+          "control_id": "C-0030",
+          "severity": "High",
+          "description": "Ingress/Egress 트래픽 차단 부족",
+          "recommendation": "NetworkPolicy를 사용하여 기본적으로 모든 트래픽을 차단(Default Deny)하고, 필요한 통신만 명시적으로 허용하는 정책을 적용하십시오."
+        },
+        {
+          "control_id": "C-0270",
+          "severity": "High",
+          "description": "CPU 리소스 제한(Limit) 미설정",
+          "recommendation": "컨테이너에 `resources.limits.cpu`를 설정하여 특정 컨테이너가 과도한 CPU를 사용하여 다른 워크로드나 노드 전체에 영향을 주는 것을 방지하십시오."
+        },
+        {
+          "control_id": "C-0271",
+          "severity": "High",
+          "description": "메모리 리소스 제한(Limit) 미설정",
+          "recommendation": "컨테이너에 `resources.limits.memory`를 설정하여 메모리 고갈로 인한 노드 불안정 및 서비스 거부(DoS) 공격을 예방하십시오."
+        },
+        {
+          "control_id": "C-0057",
+          "severity": "High",
+          "description": "권한 있는(Privileged) 컨테이너 실행",
+          "recommendation": "`securityContext.privileged: true` 설정은 컨테이너가 호스트의 모든 장치에 접근하고 커널 기능을 무시하도록 허용하므로 반드시 비활성화해야 합니다."
+        },
+        {
+          "control_id": "C-0012",
+          "severity": "High",
+          "description": "설정 파일에 애플리케이션 자격증명 포함",
+          "recommendation": "환경 변수나 설정 파일에 민감한 자격증명을 하드코딩하는 대신 Kubernetes Secret을 사용하고, 이를 볼륨 마운트나 환경 변수로 참조하십시오."
+        },
+        {
+          "control_id": "C-0041",
+          "severity": "High",
+          "description": "컨테이너의 HostNetwork 접근",
+          "recommendation": "`spec.hostNetwork`를 `true`로 설정하는 것을 피하십시오. 이는 컨테이너가 노드의 네트워크 네임스페이스를 공유하게 하여 보안 위험을 증가시킵니다."
+        },
+        {
+          "control_id": "C-0046",
+          "severity": "High",
+          "description": "안전하지 않은 Capabilities 할당",
+          "recommendation": "컨테이너에 `NET_ADMIN`, `SYS_ADMIN` 등과 같이 과도한 커널 권한(Capability)을 부여하지 마십시오. 필요한 최소한의 권한만 `capabilities.add`에 추가하고 나머지는 `drop` 하십시오."
+        },
+        {
+          "control_id": "C-0017",
+          "severity": "Medium",
+          "description": "변경 가능한 컨테이너 파일 시스템",
+          "recommendation": "컨테이너 `securityContext`에 `readOnlyRootFilesystem: true`를 설정하여 런타임에 컨테이너 내부가 변경되는 것을 방지하고 공격 표면을 줄이십시오."
+        },
+        {
+          "control_id": "C-0034",
+          "severity": "Medium",
+          "description": "서비스 계정 토큰 자동 마운트",
+          "recommendation": "`automountServiceAccountToken: false`를 설정하여 파드에 불필요한 서비스 계정 토큰이 자동으로 마운트되는 것을 방지하십시오."
+        },
+        {
+          "control_id": "C-0054",
+          "severity": "Medium",
+          "description": "클러스터 내부 네트워킹 제한 부족",
+          "recommendation": "네임스페이스별로 기본 Deny Network Policy를 적용하여, 명시적으로 허용된 트래픽 외에는 파드 간 통신을 차단하십시오."
+        },
+        {
+          "control_id": "C-0055",
+          "severity": "Medium",
+          "description": "리눅스 강화(Hardening) 조치 미흡",
+          "recommendation": "`seccompProfile`이나 `AppArmor/SELinux` 프로필을 적용하여 컨테이너가 사용할 수 있는 시스템 콜을 제한하고 커널 수준에서 보안을 강화하십시오."
+        },
+        {
+          "control_id": "C-0002",
+          "severity": "Medium",
+          "description": "컨테이너 내 명령어 실행 허용",
+          "recommendation": "`pods/exec` 권한은 디버깅 목적 외에는 부여하지 않는 것이 좋습니다. 이 권한은 컨테이너 내부 셸 접근을 허용하여 공격 표면을 넓힙니다."
+        },
+        {
+          "control_id": "C-0035",
+          "severity": "Medium",
+          "description": "과도한 관리자 역할 부여",
+          "recommendation": "`cluster-admin`과 같은 관리자 Role/ClusterRole에 바인딩된 주체를 검토하고, 최소 권한 원칙에 따라 꼭 필요한 경우에만 사용하십시오."
+        }
+      ]
+    }
+  ]
+}

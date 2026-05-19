@@ -1,0 +1,39 @@
+아래는 Kubernetes 보안 전문가가 작성한 Kubescape 분석 요약 보고서입니다.
+
+이 텍스트 요약을 아래의 **JSON 구조**에 맞게 변환하세요.
+- 반드시 JSON 형식으로만 출력하세요. (주석 포함 불가)
+- 각 필드는 누락 없이 작성하세요.
+- description과 recommendation은 한국어로 작성하세요.
+
+[JSON 구조]
+{
+  "summary": {
+    "total_resources": <전체 리소스 수>,
+    "failed_controls": <실패한 컨트롤 수>,
+    "compliance_score": "<점수 백분율>%",
+    "critical_issues": [
+      {
+        "id": "<컨트롤 ID>",
+        "description": "<간단한 설명>",
+        "affected_resources": ["<리소스 종류/이름>", ...]
+      }
+    ]
+  },
+  "by_framework": [
+    {
+      "name": "<프레임워크 이름, 예: NSA, MITRE>",
+      "score": <숫자 점수>,
+      "failed_controls": <실패한 컨트롤 수>,
+      "recommendations": [
+        {
+          "control_id": "<컨트롤 ID>",
+          "severity": "<Critical|High|Medium>",
+          "description": "<이슈 설명>",
+          "recommendation": "<구체적인 조치 권고>"
+        }
+      ]
+    }
+  ]
+}
+
+[아래는 요약 보고서 전문입니다]

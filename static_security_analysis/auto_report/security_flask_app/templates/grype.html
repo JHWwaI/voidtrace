@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Grype 보안 스캔 요약 리포트</title>
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Roboto', 'Noto Sans KR', 'Malgun Gothic', sans-serif; background: #f2f4f8; margin: 0; padding: 40px; }
+    .container { max-width: 1100px; margin: auto; background: #fff; border-radius: 16px; padding: 38px 44px; box-shadow: 0 8px 32px rgba(42,64,140,0.10); }
+    h2, h3 { color: #243c6e; margin-bottom: 16px; }
+    .summary-cards { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 34px; }
+    .card { flex: 1 1 160px; background: linear-gradient(120deg,#f6fafd 70%,#e9f1fd 100%); border-radius: 12px; padding: 18px; text-align: center; box-shadow: 0 2px 8px rgba(30,52,120,0.07);}
+    .card h4 { font-size: 15px; color: #4d638f; margin-bottom: 6px;}
+    .card p { font-size: 22px; font-weight: bold; margin: 0;}
+    .warn { color: #d82222; }
+    .fix { color: #176ad6; }
+    .desc { color: #566; }
+    .cve-list { font-family: monospace; color: #964b00; font-size: 13px; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; background: #fcfcfd; font-size: 15px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 14px rgba(40,60,90,0.06);}
+    th, td { padding: 12px 10px; border-bottom: 1px solid #e5e8ef; text-align: left; word-break: break-word; }
+    th { background: #f5f8fa; color: #284075; font-weight: 700; font-size: 15px; border-bottom: 2px solid #d6deeb;}
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) { background: #f7fafd; }
+    /* --- New --- */
+    .cve-list ul { 
+      list-style: disc; 
+      padding-left: 18px; 
+      margin: 0; 
+      color: #964b00; 
+      font-size: 13px; 
+      max-height: 108px; 
+      overflow-y: auto;
+    }
+    .cve-list li { line-height: 1.35; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🛡️ Grype 컨테이너 취약점 요약 리포트</h2>
+    <div class="summary-cards">
+      <div class="card"><h4>분석 이미지 수</h4><p>{{ result.summary.image_count }}</p></div>
+      <div class="card"><h4>평균 취약점 수/이미지</h4><p>{{ result.summary.avg_vuln_per_image }}</p></div>
+      <div class="card"><h4>즉시 대응 필요</h4><p class="warn">{{ result.summary.urgent_vuln_count }}</p></div>
+      <div class="card"><h4>전체 취약점 수</h4><p>{{ result.summary.total_vulnerabilities }}</p></div>
+      <div class="card"><h4>🟥 Critical</h4><p style="color:#d82222">{{ result.summary.critical }}</p></div>
+      <div class="card"><h4>🟧 High</h4><p style="color:#ff9100">{{ result.summary.high }}</p></div>
+      <div class="card"><h4>🟨 Medium</h4><p style="color:#c9b900">{{ result.summary.medium }}</p></div>
+      <div class="card"><h4>🟩 Low</h4><p style="color:#10a010">{{ result.summary.low }}</p></div>
+      <div class="card"><h4>⬜ Negligible</h4><p style="color:gray">{{ result.summary.negligible }}</p></div>
+      <div class="card"><h4>🛠️ 패치 가능</h4><p class="fix">{{ result.summary.fix_available }}</p></div>
+    </div>
+
+    <h3>🚩 패키지별 최신 패치 권장사항 및 영향받는 취약점</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>패키지명</th>
+          <th>최신 패치버전</th>
+          <th>CVE 목록</th>
+          <th>설명</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for pkg in result.package_vulns %}
+        <tr>
+          <td>{{ pkg.package }}</td>
+          <td class="fix">{{ pkg.max_fix_version }}</td>
+          <td>
+            <div class="cve-list">
+              <ul>
+                {% for cve in pkg.cve_list[:7] %}
+                  <li>{{ cve }}</li>
+                {% endfor %}
+                {% if pkg.cve_list|length > 7 %}
+                  <li style="color:#999; font-style:italic;">
+                    ...외 {{ pkg.cve_list|length-7 }}개 더 있음
+                  </li>
+                {% endif %}
+              </ul>
+            </div>
+          </td>
+          <td class="desc">{{ pkg.description }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

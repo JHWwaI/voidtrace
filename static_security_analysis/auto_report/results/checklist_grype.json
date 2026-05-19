@@ -1,0 +1,313 @@
+{
+  "summary": {
+    "image_count": 42,
+    "avg_vuln_per_image": 82,
+    "total_vulnerabilities": 3457,
+    "critical": 398,
+    "high": 1009,
+    "medium": 1530,
+    "low": 502,
+    "negligible": 18,
+    "fix_available": 3012,
+    "urgent_vuln_count": 1272
+  },
+  "package_vulns": [
+    {
+      "package": "jackson-databind",
+      "max_fix_version": "2.15.0",
+      "cve_list": [
+        "GHSA-4w82-r329-3q67",
+        "GHSA-p43x-xfjf-5jhr",
+        "GHSA-h3cw-g4mq-c5x2",
+        "GHSA-cf6r-3wgc-h863",
+        "GHSA-cjjf-94ff-43w7",
+        "GHSA-c8hm-7hpq-7jhg",
+        "GHSA-f9xh-2qgp-cq57",
+        "GHSA-5949-rw7g-wx7w",
+        "GHSA-4gq5-ch57-c2mg",
+        "GHSA-jjjh-jjxp-wpff",
+        "GHSA-cggj-fvv3-cqwv",
+        "GHSA-6fpp-rgj9-8rwc",
+        "GHSA-gwp4-hfv6-p7hw",
+        "GHSA-8c4j-34r4-xr8g",
+        "GHSA-r3gr-cxrf-hg25",
+        "GHSA-vfqx-33qm-g869",
+        "GHSA-h592-38cm-4ggp",
+        "GHSA-x2w5-5m2g-7h5m",
+        "GHSA-57j2-w4cx-62h2",
+        "GHSA-w3f4-3q6j-rh82",
+        "GHSA-85cw-hj65-qqv9",
+        "GHSA-9mxf-g3x6-wv74",
+        "GHSA-rfx6-vp9g-rh7v",
+        "GHSA-rpr3-cw39-3pxh",
+        "GHSA-89qr-369f-5m5x",
+        "GHSA-v585-23hc-c647",
+        "GHSA-645p-88qh-w398",
+        "GHSA-mx9v-gmh4-mgqw",
+        "GHSA-gjmw-vf9h-g25v",
+        "GHSA-cvm9-fjm9-3572",
+        "GHSA-f9hv-mg5h-xcw9",
+        "GHSA-qxxx-2pp7-5hmx",
+        "GHSA-fmmc-742q-jg75",
+        "GHSA-5r5r-6hpj-8gg9",
+        "GHSA-6wqp-v4v6-c87c",
+        "GHSA-wh8g-3j2c-rqj5",
+        "GHSA-h822-r4r5-v8jg",
+        "GHSA-qjw2-hr98-qgfh",
+        "GHSA-gww7-p5w4-wrfv",
+        "GHSA-r695-7vr9-jgc2",
+        "GHSA-9gph-22xh-8x98",
+        "GHSA-rgv9-q543-rqg4",
+        "GHSA-f3j5-rmmp-3fc5",
+        "GHSA-9m6f-7xcq-8vf8",
+        "GHSA-m6x4-97wx-4q27",
+        "GHSA-qr7j-h6gg-jmgc",
+        "GHSA-5ww9-j83m-q7qx",
+        "GHSA-q93h-jc49-78gg",
+        "GHSA-8w26-6f25-cm9x",
+        "GHSA-mx7p-6679-8g3q",
+        "GHSA-fqwf-pjwf-7vqv",
+        "GHSA-288c-cq4h-88gq"
+      ],
+      "description": "자바 JSON 역직렬화 취약점으로, 원격 코드 실행(RCE) 및 서비스 거부(DoS) 공격이 가능합니다. 시스템 장악의 심각한 위협이므로 즉시 패치가 필요합니다."
+    },
+    {
+      "package": "libc6",
+      "max_fix_version": "2.36-9+deb12u10",
+      "cve_list": [
+        "CVE-2017-16997",
+        "CVE-2018-6485",
+        "CVE-2018-1000001",
+        "CVE-2014-9761",
+        "CVE-2025-0395",
+        "CVE-2017-1000408",
+        "CVE-2025-4802",
+        "CVE-2019-9169",
+        "CVE-2017-1000366"
+      ],
+      "description": "리눅스 핵심 라이브러리(glibc)의 버퍼 오버플로우 및 메모리 관련 취약점입니다. 공격자의 권한 상승 및 시스템 불안정화를 유발할 수 있어 OS 보안 업데이트가 시급합니다."
+    },
+    {
+      "package": "tomcat-embed-core",
+      "max_fix_version": "8.5.96",
+      "cve_list": [
+        "GHSA-r4x2-3cq5-hqvp",
+        "GHSA-m59c-jpc8-m2x4",
+        "GHSA-jgwr-3qm3-26f3",
+        "GHSA-qcxh-w3j9-58qr",
+        "GHSA-3vx3-xf6q-r5xp",
+        "GHSA-hh3j-x4mc-g48r",
+        "GHSA-fccv-jmmp-qg76",
+        "GHSA-9hg2-395j-83rm",
+        "GHSA-q4hg-rmq2-52q9",
+        "GHSA-46j3-r4pj-4835",
+        "GHSA-9xcj-c8cr-8c3c",
+        "GHSA-c9hw-wf7x-jp9j",
+        "GHSA-8vmx-qmch-mpqg",
+        "GHSA-p22x-g9px-3945",
+        "GHSA-j39c-c8hj-x4j3"
+      ],
+      "description": "내장형 톰캣에서 HTTP/2 처리 오류, 요청 스머글링, 정보 유출 등 다수 취약점이 발견되었습니다. 웹 서버의 안정성과 보안에 직접적 영향을 미치므로 즉시 패치가 필요합니다."
+    },
+    {
+      "package": "stdlib",
+      "max_fix_version": "1.24.4",
+      "cve_list": [
+        "CVE-2024-24790",
+        "CVE-2023-45288",
+        "CVE-2023-24538",
+        "CVE-2022-30632",
+        "CVE-2023-29402",
+        "CVE-2024-34156",
+        "CVE-2023-29403",
+        "CVE-2022-41724",
+        "CVE-2023-24537",
+        "CVE-2022-30630",
+        "CVE-2022-2880",
+        "CVE-2022-30631",
+        "CVE-2023-29400",
+        "CVE-2022-41723",
+        "CVE-2022-32189",
+        "CVE-2023-29404",
+        "CVE-2022-28131",
+        "CVE-2024-34158",
+        "CVE-2023-44487",
+        "CVE-2023-24531",
+        "CVE-2022-2879",
+        "CVE-2023-24536",
+        "CVE-2023-24534",
+        "CVE-2022-41715",
+        "CVE-2024-24784",
+        "CVE-2025-22874",
+        "CVE-2023-45285",
+        "CVE-2023-39323",
+        "CVE-2023-45287",
+        "CVE-2022-30635",
+        "CVE-2023-29405",
+        "CVE-2022-30580",
+        "CVE-2022-27664",
+        "CVE-2023-24540",
+        "CVE-2024-24791",
+        "CVE-2022-41725",
+        "CVE-2025-22871"
+      ],
+      "description": "Go 언어 표준 라이브러리의 취약점으로, 서비스 거부(DoS), 정보 유출, 보안 우회 위협이 있습니다. 애플리케이션 빌드에 사용된 Go 버전 업데이트가 필요합니다."
+    },
+    {
+      "package": "multiarch-support",
+      "max_fix_version": "2.19-18+deb8u10",
+      "cve_list": [
+        "CVE-2017-16997",
+        "CVE-2018-6485",
+        "CVE-2018-1000001",
+        "CVE-2014-9761",
+        "CVE-2017-1000408",
+        "CVE-2019-9169",
+        "CVE-2017-1000366"
+      ],
+      "description": "Debian 다중 아키텍처 지원 패키지로, libc6의 취약점을 상속받습니다. libc6 패치 시 함께 해결됩니다."
+    },
+    {
+      "package": "libc-bin",
+      "max_fix_version": "2.19-18+deb8u10",
+      "cve_list": [
+        "CVE-2017-16997",
+        "CVE-2018-6485",
+        "CVE-2018-1000001",
+        "CVE-2014-9761",
+        "CVE-2017-1000408",
+        "CVE-2019-9169",
+        "CVE-2017-1000366"
+      ],
+      "description": "glibc 유틸리티 패키지로, libc6와 동일한 취약점의 영향을 받습니다. OS 보안 업데이트가 필요합니다."
+    },
+    {
+      "package": "spring-web",
+      "max_fix_version": "6.0.0",
+      "cve_list": [
+        "GHSA-4wrc-f8pq-fpqp",
+        "GHSA-2wrp-6fg6-hmc5",
+        "GHSA-hgjh-9rj2-g67j"
+      ],
+      "description": "Spring 웹 모듈의 취약점으로, HTTP 헤더 주입, 캐시 포이즈닝, 경로 탐색 등의 문제가 있습니다. 애플리케이션 보안 로직 우회에 사용될 수 있어 패치가 필요합니다."
+    },
+    {
+      "package": "spring-beans",
+      "max_fix_version": "5.2.22.RELEASE",
+      "cve_list": [
+        "GHSA-36p3-wjmg-h94x",
+        "GHSA-hh26-6xwr-ggv7"
+      ],
+      "description": "Spring IoC 컨테이너 모듈의 취약점입니다. 데이터 바인딩 시 원격 코드 실행(RCE)이 가능하여 시스템에 심각한 위협이 되므로 즉시 패치가 필요합니다."
+    },
+    {
+      "package": "jackson-core",
+      "max_fix_version": "2.15.0",
+      "cve_list": [
+        "GHSA-h46c-h94j-95f3"
+      ],
+      "description": "Jackson 핵심 라이브러리에서 과도한 리소스 소비로 인한 서비스 거부(DoS) 공격에 취약합니다. 시스템 가용성을 위해 업데이트가 권장됩니다."
+    },
+    {
+      "package": "spring-webmvc",
+      "max_fix_version": "5.2.20.RELEASE",
+      "cve_list": [
+        "GHSA-36p3-wjmg-h94x",
+        "GHSA-2m8h-fgr8-2q9w"
+      ],
+      "description": "Spring MVC 모듈의 취약점으로, 데이터 바인딩을 통한 원격 코드 실행(RCE) 및 경로 처리 보안 우회 문제가 있습니다. 즉각적인 대응이 필요합니다."
+    },
+    {
+      "package": "spring-boot-starter-web",
+      "max_fix_version": "2.5.12",
+      "cve_list": [
+        "GHSA-36p3-wjmg-h94x"
+      ],
+      "description": "Spring Boot 웹 스타터 패키지로, 다른 Spring 모듈의 취약점에 간접적으로 영향을 받습니다. 의존성으로 포함된 취약 라이브러리의 업데이트가 필요합니다."
+    },
+    {
+      "package": "zlib",
+      "max_fix_version": "1.2.11-r0",
+      "cve_list": [
+        "CVE-2016-9842",
+        "CVE-2016-9841",
+        "CVE-2016-9843",
+        "CVE-2016-9840"
+      ],
+      "description": "데이터 압축 라이브러리 zlib의 메모리 손상 취약점입니다. 악의적 압축 데이터로 서비스 거부(DoS)나 잠재적 코드 실행을 유발할 수 있습니다."
+    },
+    {
+      "package": "snakeyaml",
+      "max_fix_version": "2.0",
+      "cve_list": [
+        "GHSA-rvwf-54qp-4r6v",
+        "GHSA-3mc7-4q67-w48m",
+        "GHSA-mjmj-j48q-9wg2"
+      ],
+      "description": "자바용 YAML 파서로, 신뢰할 수 없는 데이터 역직렬화 시 임의 코드 실행이 가능한 심각한 취약점이 존재합니다. 즉시 패치가 필요합니다."
+    },
+    {
+      "package": "libssl1.0",
+      "max_fix_version": "1.0.2o-r1",
+      "cve_list": [
+        "CVE-2018-0732",
+        "CVE-2017-3731"
+      ],
+      "description": "OpenSSL의 SSL/TLS 구현부 취약점입니다. 타이밍 사이드 채널 공격 및 서비스 거부(DoS)를 유발할 수 있어 libcrypto1.0과 함께 업데이트가 필요합니다."
+    },
+    {
+      "package": "libcrypto1.0",
+      "max_fix_version": "1.0.2o-r1",
+      "cve_list": [
+        "CVE-2018-0732",
+        "CVE-2017-3731"
+      ],
+      "description": "OpenSSL 핵심 암호화 모듈의 취약점입니다. 부채널 공격으로 암호화 키 정보가 유출될 수 있어 시스템 암호화 통신 전반에 영향을 미칩니다. 즉시 패치가 필요합니다."
+    },
+    {
+      "package": "spring-core",
+      "max_fix_version": "4.3.20.RELEASE",
+      "cve_list": [
+        "GHSA-4487-x383-qpph",
+        "GHSA-ffvq-7w96-97p7"
+      ],
+      "description": "Spring 핵심 유틸리티 모듈로, 디렉터리 탐색 공격에 취약하여 서버의 민감한 파일이 유출될 위험이 있습니다."
+    },
+    {
+      "package": "libtasn1",
+      "max_fix_version": "4.8-r3",
+      "cve_list": [
+        "CVE-2017-10790",
+        "CVE-2017-6891",
+        "CVE-2018-6003"
+      ],
+      "description": "ASN.1 데이터 파싱 라이브러리로, 메모리 오류 및 정수 오버플로우 취약점이 있습니다. 인증서나 네트워크 프로토콜 처리 시 불안정성을 유발할 수 있습니다."
+    },
+    {
+      "package": "musl",
+      "max_fix_version": "1.2.5-r10",
+      "cve_list": [
+        "CVE-2017-15650",
+        "CVE-2025-26519"
+      ],
+      "description": "Alpine Linux에서 주로 사용하는 경량 C 라이브러리입니다. 메모리 관련 취약점으로 시스템 권한 탈취로 이어질 수 있는 심각한 문제입니다."
+    },
+    {
+      "package": "musl-utils",
+      "max_fix_version": "1.2.5-r10",
+      "cve_list": [
+        "CVE-2017-15650",
+        "CVE-2025-26519"
+      ],
+      "description": "musl 라이브러리의 유틸리티 패키지로, musl과 동일한 취약점의 영향을 받습니다. musl 패키지 업데이트 시 함께 해결됩니다."
+    },
+    {
+      "package": "spring-boot-autoconfigure",
+      "max_fix_version": "2.5.15",
+      "cve_list": [
+        "GHSA-xf96-w227-r7c4"
+      ],
+      "description": "Spring Boot 자동 설정 모듈의 취약점입니다. 특정 조건에서 설정 주입을 통해 원격 코드 실행(RCE)이 가능할 수 있습니다."
+    }
+  ]
+}

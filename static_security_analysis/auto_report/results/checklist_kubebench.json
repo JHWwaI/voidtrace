@@ -1,0 +1,67 @@
+{
+  "개요": "본 보고서는 오픈소스 보안 진단 도구인 kube-bench를 활용하여 귀사의 Kubernetes 클러스터 보안 현황을 CIS Kubernetes Benchmark 표준에 따라 분석한 결과를 담고 있습니다. 총 노드의 개수는 3개이며, 본 보고서를 통해 현재 클러스터의 보안 상태를 명확히 파악하고, 제시된 대응 방안을 통해 안정적이고 안전한 클러스터 운영 환경을 구축하시기 바랍니다.",
+  "통계": {
+    "전체": 130,
+    "적합": 62,
+    "부적합": 16,
+    "경고": 52
+  },
+  "주요_위험_항목": [
+    {
+      "항목": "1.2.1 API 서버 익명 인증 비활성화\n`Ensure that the --anonymous-auth argument is set to false`",
+      "설명": "API 서버에 익명(anonymous) 사용자의 요청이 허용되도록 설정되어 있습니다. 인증되지 않은 사용자가 클러스터 정보에 접근할 수 있으므로, 심각한 정보 유출로 이어질 수 있습니다.",
+      "대응": "마스터 노드의 `/etc/kubernetes/manifests/kube-apiserver.yaml` 파일을 편집하여, `--anonymous-auth=false` 인자를 추가합니다."
+    },
+    {
+      "항목": "1.2.11 AlwaysPullImages 어드미션 컨트롤러 활성화\n`Ensure that the admission control plugin AlwaysPullImages is set`",
+      "설명": "파드를 생성할 때 로컬에 캐시된 이미지가 아닌, 항상 레지스트리에서 이미지를 새로 가져오도록 강제하는 `AlwaysPullImages` 어드미션 컨트롤러가 비활성화되어 있습니다. 이로 인해 변조된 캐시 이미지가 사용될 위험이 있습니다.",
+      "대응": "`/etc/kubernetes/manifests/kube-apiserver.yaml` 파일의 `--enable-admission-plugins` 인자에 `AlwaysPullImages`를 추가합니다."
+    },
+    {
+      "항목": "3.2.1 최소 감사 정책 부재\n`Ensure that a minimal audit policy is created`",
+      "설명": "API 서버 감사 로그가 활성화되더라도, 어떤 이벤트를 기록할지 정의하는 감사 정책(Audit Policy)이 설정되지 않았습니다. 이 경우 의미 있는 로그를 수집하기 어렵습니다.",
+      "대응": "시크릿 접근, 파드 생성/삭제, `exec` 실행 등 주요 보안 이벤트를 기록하는 감사 정책 파일을 작성하고, API 서버 실행 인자에 `--audit-policy-file`을 통해 해당 파일을 지정합니다."
+    },
+    {
+      "항목": "5.2.x 파드 보안 표준(Pod Security Standards) 미준수\n(다수 항목)",
+      "설명": "권한 상승이 가능한 Privileged 컨테이너, 호스트의 네트워크/IPC/PID 네임스페이스를 공유하는 컨테이너, 루트 사용자로 실행되는 컨테이너 등의 배포를 제한하는 정책이 부재합니다. 이는 컨테이너 탈출(Container Escape) 공격의 주요 경로가 됩니다.",
+      "대응": "Pod Security Admission(PSA)을 활성화하고, 네임스페이스별로 `baseline` 또는 `restricted` 프로필을 적용하여 위험한 파드의 생성을 차단하거나 경고하도록 설정합니다."
+    },
+    {
+      "항목": "5.3.2 네임스페이스 네트워크 정책 부재\n`Ensure that all Namespaces have NetworkPolicies defined`",
+      "설명": "파드 간의 트래픽을 제어하는 네트워크 정책(Network Policy)이 설정되어 있지 않습니다. 이로 인해 특정 파드가 침해되었을 때, 공격이 클러스터 내 다른 모든 파드로 쉽게 확산(Lateral Movement)될 수 있습니다.",
+      "대응": "모든 네임스페이스에 기본적으로 모든 통신을 차단(`deny-all`)하는 네트워크 정책을 적용하고, 서비스 간에 필요한 통신만 명시적으로 허용하는 정책을 추가합니다."
+    },
+    {
+      "항목": "5.7.4 기본 네임스페이스(default) 사용\n`The default namespace should not be used`",
+      "설명": "애플리케이션 및 리소스들이 `default` 네임스페이스에 배포되고 있습니다. 역할을 기준으로 네임스페이스를 분리하지 않으면 리소스 격리 및 접근 제어 정책 적용이 어려워집니다.",
+      "대응": "애플리케이션의 기능, 팀, 환경(dev, prod) 등에 따라 논리적인 네임스페이스를 생성하여 리소스를 분리하고, `default` 네임스페이스는 사용하지 않도록 합니다."
+    }
+  ],
+  "긴급_대응_필요": [
+    {
+      "항목": "1.2.15 API 서버 프로파일링 비활성화\n`Ensure that the --profiling argument is set to false`",
+      "설명": "프로파일링 기능은 API 서버의 성능 분석에 유용하지만, 활성화 시 시스템의 상세 정보를 노출하여 공격자에게 악용될 소지를 제공하고 불필요한 부하를 유발할 수 있습니다. 운영 환경에서는 반드시 비활성화해야 합니다."
+    },
+    {
+      "항목": "1.2.16 ~ 1.2.19 API 서버 감사 로그 설정\n`Ensure that the --audit-log-* arguments are set`",
+      "설명": "API 서버의 모든 요청에 대한 감사 로그(Audit Log)는 보안 사고 발생 시 원인 추적과 분석을 위한 필수 요소입니다. 감사 로그 경로, 보관 주기, 최대 백업 개수, 최대 크기 등이 설정되어 있지 않아 비정상적인 접근이나 변경 이력을 추적할 수 없습니다."
+    },
+    {
+      "항목": "1.1.12 etcd 데이터 디렉터리 소유권 설정\n`Ensure that the etcd data directory ownership is set to etcd:etcd`",
+      "설명": "Kubernetes 클러스터의 모든 상태 정보를 저장하는 etcd의 데이터 디렉터리 소유권이 `etcd:etcd`로 정확히 설정되지 않았습니다. 이는 비인가된 사용자나 프로세스가 etcd 데이터에 접근하거나 변조할 위험을 증가시킵니다."
+    },
+    {
+      "항목": "1.3.2, 1.4.1 컨트롤러 매니저 및 스케줄러 프로파일링 비활성화\n`Ensure that the --profiling argument is set to false`",
+      "설명": "API 서버와 마찬가지로, 컨트롤러 매니저와 스케줄러의 프로파일링 기능이 활성화되어 있어 시스템 내부 정보 노출 및 성능 저하의 위험이 존재합니다."
+    },
+    {
+      "항목": "4.1.1 Kubelet 서비스 파일 권한 설정\n`Ensure that the kubelet service file permissions are set to 600 or more restrictive`",
+      "설명": "워커 노드의 Kubelet 서비스 설정 파일 권한이 600보다 개방적으로 설정되어 있습니다. 비인가자가 해당 파일을 수정할 경우, 노드 전체의 동작을 변경하거나 악의적인 컨테이너를 실행시킬 수 있습니다."
+    },
+    {
+      "항목": "5.1.1 ~ 5.1.6 RBAC 및 서비스 어카운트 정책 오류\n(다수 항목)",
+      "설명": "클러스터 관리자(`cluster-admin`) 역할이 불필요하게 사용되고, 시크릿(Secret)에 대한 접근이 과도하게 허용되어 있으며, 와일드카드(`*`)를 사용한 광범위한 권한 부여 등 최소 권한 원칙(Principle of Least Privilege)이 지켜지지 않고 있습니다. 이는 내부자 위협이나 권한 상승 공격의 주요 원인이 됩니다."
+    }
+  ]
+}

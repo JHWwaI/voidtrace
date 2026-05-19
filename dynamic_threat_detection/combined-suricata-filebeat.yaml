@@ -1,0 +1,279 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: suricata-config
+  namespace: yuntae
+data:
+  suricata.yaml: |
+    %YAML 1.1
+    ---
+    vars:
+      address-groups:
+        HOME_NET: "10.0.1.6/24"
+        EXTERNAL_NET: "!10.0.1.6/24"
+        HTTP_SERVERS: "10.0.1.6/24"
+        SQL_SERVERS: "10.0.1.6/24"
+        TELNET_SERVERS: "10.0.1.6/24"
+        DNS_SERVERS: "10.0.1.6/24"
+        SMTP_SERVERS: "10.0.1.6/24"
+
+      port-groups:
+        HTTP_PORTS: "80"
+        ORACLE_PORTS: "1521"
+        SSH_PORTS: "22"
+        SHELLCODE_PORTS: "!80"
+
+    default-rule-path: /etc/suricata/rules
+    rule-files:
+      - suricata.rules
+    af-packet:
+      - interface: eth0
+        cluster-id: 99
+        cluster-type: cluster_flow
+        defrag: yes
+
+    outputs:
+      - eve-log:
+          enabled: yes
+          filetype: regular
+          filename: /var/log/suricata/eve.json
+          types:
+            - alert
+            - http
+            - dns
+            - tls
+            - flow
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: suricata
+  namespace: yuntae
+spec:
+  selector:
+    matchLabels:
+      app: suricata
+  template:
+    metadata:
+      labels:
+        app: suricata
+    spec:
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      tolerations:
+        - key: "node-role.kubernetes.io/control-plane"
+          operator: "Exists"
+          effect: "NoSchedule"
+      initContainers:
+      - name: cleanup-old-logs
+        image: busybox
+        command: ["/bin/sh", "-c", "rm -f /var/log/suricata/eve.json"]
+        volumeMounts:
+        - name: varlog
+          mountPath: /var/log/suricata
+      - name: update-rules
+        image: jasonish/suricata:latest
+        command:
+          - /bin/sh
+          - -c
+          - |
+            echo "[+] suricata-update 실행"
+            suricata-update && \
+            echo "[+] 룰 복사 시작" && \
+            cp /var/lib/suricata/rules/*.rules /etc/suricata/rules/
+        volumeMounts:
+        - name: rules-volume
+          mountPath: /etc/suricata/rules
+      containers:
+      - name: suricata
+        image: jasonish/suricata:latest
+        securityContext:
+          privileged: true
+        env:
+          - name: NODE_NAME
+            valueFrom:
+              fieldRef:
+                fieldPath: spec.nodeName
+          - name: INTERFACE
+            value: "eth0"
+        command:
+          - /bin/sh
+          - -c
+          - |
+            CLUSTER_ID=$(echo -n  | cksum | awk '{print $1 % 4096}')
+            echo "[+] Suricata 시작 (cluster-id: )"
+            suricata -c /etc/suricata/suricata.yaml -i eth0
+        volumeMounts:
+        - name: config-volume
+          mountPath: /etc/suricata/suricata.yaml
+          subPath: suricata.yaml
+        - name: rules-volume
+          mountPath: /etc/suricata/rules
+        - name: varlog
+          mountPath: /var/log/suricata
+      volumes:
+      - name: config-volume
+        configMap:
+          name: suricata-config
+          items:
+          - key: suricata.yaml
+            path: suricata.yaml
+      - name: rules-volume
+        emptyDir: {}
+      - name: varlog
+        hostPath:
+          path: /var/log/suricata
+          type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: filebeat-config
+  namespace: yuntae
+  labels:
+    k8s-app: filebeat
+data:
+  filebeat.yml: |-
+    filebeat.inputs:
+    - type: container
+      paths:
+        - /var/log/containers/*falco*.log
+      fields:
+        custom_index: "falco"
+      fields_under_root: true
+      processors:
+        - add_kubernetes_metadata:
+            matchers:
+              - logs_path:
+                  logs_path: "/var/log/containers/"
+        - decode_json_fields:
+            fields: ["message"]
+            process_array: false
+            target: "decoded"
+            overwrite_keys: true
+    - type: log
+      paths:
+        - /var/log/suricata/eve.json
+      json.keys_under_root: true
+      json.add_error_key: true
+      fields:
+        custom_index: "suricata"
+      fields_under_root: true
+      ignore_older: 1h
+      close_eof: true
+      clean_inactive: 2h
+    output.elasticsearch:
+      hosts: ["https://211.188.52.0:9200"]
+      username: "elastic"
+      password: "voidtrace!@#"
+      ssl.verification_mode: none
+      indices:
+        - index: "falco-%{+yyyy.MM.dd}"
+          when.equals:
+            custom_index: "falco"
+        - index: "suricata-%{+yyyy.MM.dd}"
+          when.equals:
+            custom_index: "suricata"
+    setup.ilm.enabled: false
+    setup.template.type: index_template
+    setup.kibana:
+      host: "https://211.188.52.0:5601"
+      ssl.verification_mode: none
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: filebeat
+  namespace: yuntae
+  labels:
+    k8s-app: filebeat
+spec:
+  selector:
+    matchLabels:
+      k8s-app: filebeat
+  template:
+    metadata:
+      labels:
+        k8s-app: filebeat
+    spec:
+      serviceAccountName: filebeat
+      terminationGracePeriodSeconds: 30
+      tolerations:
+        - key: "node-role.kubernetes.io/control-plane"
+          operator: "Exists"
+          effect: "NoSchedule"
+      containers:
+      - name: filebeat
+        image: docker.elastic.co/beats/filebeat:8.18.0
+        args: ["-c", "/etc/filebeat.yml", "-e"]
+        env:
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.nodeName
+        securityContext:
+          runAsUser: 0
+          privileged: true
+        resources:
+          limits:
+            memory: 200Mi
+            cpu: 200m
+        volumeMounts:
+        - name: config
+          mountPath: /etc/filebeat.yml
+          subPath: filebeat.yml
+        - name: varlog
+          mountPath: /var/log
+        - name: containers
+          mountPath: /var/lib/docker/containers
+          readOnly: true
+        - name: suricatalog
+          mountPath: /var/log/suricata
+          readOnly: true
+      volumes:
+      - name: config
+        configMap:
+          name: filebeat-config
+      - name: varlog
+        hostPath:
+          path: /var/log
+      - name: containers
+        hostPath:
+          path: /var/lib/docker/containers
+      - name: suricatalog
+        hostPath:
+          path: /var/log/suricata
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: filebeat
+  namespace: yuntae
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: filebeat
+rules:
+- apiGroups: [""]
+  resources:
+    - nodes
+    - namespaces
+    - pods
+  verbs:
+    - get
+    - list
+    - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: filebeat
+subjects:
+- kind: ServiceAccount
+  name: filebeat
+  namespace: yuntae
+roleRef:
+  kind: ClusterRole
+  name: filebeat
+  apiGroup: rbac.authorization.k8s.io

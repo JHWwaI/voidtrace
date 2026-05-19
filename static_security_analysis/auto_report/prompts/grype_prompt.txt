@@ -1,0 +1,39 @@
+아래는 컨테이너 보안 분석 전문가가 작성한 Grype 취약점 분석 요약 텍스트입니다.
+
+아래 텍스트를 반드시 **아래의 JSON 구조와 포맷**에 100% 일치하게 변환하세요.
+- package_vulns는 최대 20개까지만(취약점 많은 순)
+- description은 한글로 요약하세요.
+- fix_version이 없으면 "N/A"로 표기하세요.
+- summary의 각 항목은 텍스트에서 추출한 실제 데이터 기반으로 산출하세요.
+- **주석, 라벨, 설명 없이 JSON만 출력하세요.**
+- 구조, 필드명, 포맷은 아래와 100% 일치해야 합니다.
+
+[JSON 출력 구조]
+{
+  "summary": {
+    "image_count": <분석 이미지 개수>,
+    "avg_vuln_per_image": <이미지별 평균 취약점 개수>,
+    "total_vulnerabilities": <전체 취약점 수>,
+    "critical": <Critical 등급 개수>,
+    "high": <High 등급 개수>,
+    "medium": <Medium 등급 개수>,
+    "low": <Low 등급 개수>,
+    "negligible": <Negligible 등급 개수>,
+    "fix_available": <패치 가능한 취약점 개수>,
+    "urgent_vuln_count": <즉시 대응(critical/high + fix_available) 취약점 개수>
+  },
+  "package_vulns": [
+    {
+      "package": "<패키지명>",
+      "max_fix_version": "<최신 패치 버전 또는 'N/A'>",
+      "cve_list": [
+        "<CVE-번호1>", "<CVE-번호2>", ...
+      ],
+      "description": "<이 패키지의 취약점 및 대응 요약(한국어, 100자 이내)>"
+    }
+    // ...최대 15개까지만
+  ]
+}
+
+[다음은 전문가 분석 텍스트입니다]
+
